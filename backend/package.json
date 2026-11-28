@@ -1,0 +1,13 @@
+{
+  "name": "resume-builder-lambda",
+  "version": "1.0.0",
+  "description": "Serverless Resume Builder API for AWS Lambda (Node.js 22.x) + DynamoDB + API Gateway REST API",
+  "type": "module",
+  "main": "index.mjs",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "zip": "zip -r function.zip index.mjs package.json"
+  }
+}

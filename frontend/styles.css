@@ -1,0 +1,672 @@
+:root {
+  --bg-app: #eef2f6;
+  --bg-panel: #ffffff;
+  --border: #d8e0ea;
+  --text-main: #1f2937;
+  --text-muted: #5b6778;
+  --navy: #142d4c;
+  --blue: #2d557e;
+  --accent: #2563eb;
+  --danger: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-main);
+}
+
+/* Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #2d557e;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.topbar .subtitle {
+  margin: 0;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.topbar-center,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.select-control {
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #47688a;
+  background: #1d3c61;
+  color: #fff;
+  font-size: 13px;
+  min-width: 190px;
+  max-width: 240px;
+}
+
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #0f766e;
+  color: #fff;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.modal-card .btn-ghost {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.status-local {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-cloud {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-saving {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* Split Workspace */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(380px, 460px) 1fr;
+  height: calc(100vh - 58px);
+  overflow: hidden;
+}
+
+.editor-pane {
+  background: var(--bg-app);
+  border-right: 1px solid var(--border);
+  height: 100%;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.editor-scroll {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.form-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.form-card-header h2 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-main);
+  background: #fff;
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.repeater-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.repeater-item {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.repeater-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.repeater-item-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-remove {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.danger-zone {
+  padding: 8px 0 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Preview Pane — block layout so white sheet always expands around multi-page content */
+.preview-pane {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 20px 24px 48px;
+  min-width: 0;
+}
+
+.pdf-tip {
+  width: 100%;
+  max-width: 210mm;
+  margin: 0 auto 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 12.5px;
+  line-height: 1.4;
+  padding: 9px 14px;
+  border-radius: 8px;
+}
+
+/* =========================================================
+   A4 RESUME SHEET — Styled to match resume.pdf
+   ========================================================= */
+.resume-sheet {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  height: auto;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 13mm 15mm;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14);
+  border-radius: 2px;
+  color: #374151;
+  font-size: 10pt;
+  line-height: 1.42;
+  overflow-wrap: break-word;
+}
+
+.r-header {
+  border-bottom: 1px solid #d1d5db;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.r-name {
+  margin: 0;
+  font-size: 19pt;
+  font-weight: 800;
+  color: #112a46;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.r-job-title {
+  margin: 3px 0 6px;
+  font-size: 11.5pt;
+  font-weight: 500;
+  color: #325d88;
+}
+
+.r-contact-line {
+  font-size: 9pt;
+  color: #4b5563;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.r-sep {
+  color: #9ca3af;
+}
+
+.r-link {
+  color: #2d557e;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.r-link:hover {
+  text-decoration: underline;
+}
+
+.r-section {
+  margin-bottom: 13px;
+}
+
+.r-section-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5pt;
+  font-weight: 800;
+  color: #112a46;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #d1d5db;
+  padding-bottom: 3px;
+  margin: 0 0 8px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* Use border-left instead of background so it always prints even without Background Graphics */
+.r-section-bar {
+  display: inline-block;
+  width: 0;
+  height: 13px;
+  border-left: 3.5px solid #1b3a5c;
+  flex-shrink: 0;
+}
+
+.r-summary {
+  margin: 0;
+  font-size: 9.5pt;
+  color: #374151;
+}
+
+.r-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.r-skill-row {
+  font-size: 9.3pt;
+  color: #374151;
+}
+
+.r-skill-cat {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.r-entry {
+  margin-bottom: 11px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.r-entry:last-child {
+  margin-bottom: 0;
+}
+
+.r-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 3px;
+}
+
+.r-entry-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #2d557e;
+}
+
+.r-entry-sub {
+  font-size: 9.2pt;
+  color: #374151;
+}
+
+.r-entry-sub-italic {
+  font-size: 9pt;
+  font-style: italic;
+  color: #4b5563;
+}
+
+.r-entry-meta {
+  text-align: right;
+  font-size: 8.8pt;
+  color: #6b7280;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.r-entry-desc {
+  margin: 2px 0 0;
+  font-size: 9.3pt;
+  color: #374151;
+}
+
+.r-project-links {
+  margin-top: 3px;
+  font-size: 9pt;
+  color: #374151;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.r-cards-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.r-cert-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 5px 10px;
+}
+
+.r-cert-name {
+  font-size: 9.3pt;
+  font-weight: 700;
+  color: #2d557e;
+}
+
+.r-cert-issuer {
+  font-size: 8.6pt;
+  color: #6b7280;
+}
+
+.r-lang-pill {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 9.2pt;
+  color: #374151;
+}
+
+.r-awards-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 9.3pt;
+  color: #374151;
+}
+
+.r-awards-list li {
+  margin-bottom: 2px;
+}
+
+/* Modal & Toast */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+}
+
+.modal.hidden,
+.toast.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(480px, 92vw);
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.modal-card h3 {
+  margin: 0 0 6px;
+  color: var(--navy);
+}
+
+.modal-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: #111827;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 60;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+  .editor-pane,
+  .preview-pane {
+    height: auto;
+    overflow: visible;
+  }
+  .resume-sheet {
+    width: 100%;
+    min-height: auto;
+  }
+}
+
+/* =========================================================
+   PRINT / PDF EXPORT — Preserves Vector Text & Clickable Links
+   ========================================================= */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .workspace {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .preview-pane {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .resume-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    padding: 12mm 14mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    -webkit-box-decoration-break: clone !important;
+    box-decoration-break: clone !important;
+  }
+
+  a.r-link {
+    color: #2d557e !important;
+    text-decoration: none !important;
+  }
+}

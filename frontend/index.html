@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Builder — AWS Serverless</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top App Bar (hidden when printing) -->
+    <header class="topbar no-print">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-badge">RB</span>
+          <div>
+            <h1>Resume Builder</h1>
+            <p class="subtitle">Live Editor &bull; Clickable PDF &bull; DynamoDB Sync</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <select id="resumeSelector" class="select-control" title="Select saved resume">
+          <option value="">Loading resumes...</option>
+        </select>
+        <button id="newResumeBtn" class="btn btn-ghost" type="button">+ New Blank</button>
+        <button id="loadTemplateBtn" class="btn btn-ghost" type="button">Load My Sample</button>
+      </div>
+
+      <div class="topbar-right">
+        <span id="syncStatus" class="status-pill status-local" title="Storage status">Local Mode</span>
+        <button id="saveDbBtn" class="btn btn-secondary" type="button">Save to DB</button>
+        <button id="downloadPdfBtn" class="btn btn-primary" type="button">Download PDF</button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace">
+      <!-- Left: Interactive Form Field Boxes (hidden when printing) -->
+      <aside class="editor-pane no-print">
+        <div class="editor-scroll">
+          <!-- Resume Profile Name -->
+          <section class="form-card">
+            <div class="form-card-header">
+              <h2>Resume Profile</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field full">
+                <span>Profile Title (for saving in DB)</span>
+                <input type="text" id="resumeTitle" placeholder="e.g. Cloud & E-Commerce Resume" />
+              </label>
+            </div>
+          </section>
+
+          <!-- Personal Details -->
+          <section class="form-card">
+            <div class="form-card-header">
+              <h2>Personal Details</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>Full Name</span>
+                <input type="text" id="fullName" placeholder="MOHAMMED ABDUL RASHEED M H" />
+              </label>
+              <label class="field">
+                <span>Degree / Credential</span>
+                <input type="text" id="credential" placeholder="B.TECH IT" />
+              </label>
+              <label class="field full">
+                <span>Job Title / Headline</span>
+                <input type="text" id="jobTitle" placeholder="E-Commerce Solutions Engineer" />
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input type="email" id="email" placeholder="you@gmail.com" />
+              </label>
+              <label class="field">
+                <span>Phone</span>
+                <input type="text" id="phone" placeholder="0511024725" />
+              </label>
+              <label class="field">
+                <span>Date of Birth (Optional)</span>
+                <input type="text" id="dob" placeholder="25/06/2001" />
+              </label>
+              <label class="field">
+                <span>Current Location</span>
+                <input type="text" id="location" placeholder="Jeddah, Saudi Arabia" />
+              </label>
+              <label class="field full">
+                <span>LinkedIn URL (clickable in PDF)</span>
+                <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/your-profile" />
+              </label>
+              <label class="field full">
+                <span>GitHub URL (clickable in PDF)</span>
+                <input type="url" id="githubUrl" placeholder="https://github.com/yourusername" />
+              </label>
+              <label class="field full">
+                <span>Portfolio URL (clickable in PDF)</span>
+                <input type="url" id="portfolioUrl" placeholder="https://yourportfolio.com" />
+              </label>
+            </div>
+          </section>
+
+          <!-- Professional Summary -->
+          <section class="form-card">
+            <div class="form-card-header">
+              <h2>Professional Summary</h2>
+            </div>
+            <label class="field full">
+              <span>Summary</span>
+              <textarea id="summary" rows="4" placeholder="Write your professional summary..."></textarea>
+            </label>
+          </section>
+
+          <!-- Skills -->
+          <section class="form-card">
+            <div class="form-card-header">
+              <h2>Skills</h2>
+              <button type="button" class="btn btn-sm btn-primary" data-add="skills">+ Add Skill Row</button>
+            </div>
+            <div id="skillsList" class="repeater-list"></div>
+          </section>
+
+          <!-- Education -->
+          <section class="form-card">
+            <div class="form-card-header">
+              <h2>Education</h2>
+              <button type="button" class="btn btn-sm btn-primary" data-add="education">+ Add Education</button>
+            </div>
+            <div id="educationList" class="repeater-list"></div>
+          </section>
+
+          <!-- Experience -->
+          <section class="form-card">
+            <div class="form-card-header">
+              <h2>Experience</h2>
+              <button type="button" class="btn btn-sm btn-primary" data-add="experience">+ Add Experience</button>
+            </div>
+            <div id="experienceList" class="repeater-list"></div>
+          </section>
+
+          <!-- Projects -->
+          <section class="form-card">
+            <div class="form-card-header">
+              <h2>Projects (with Clickable GitHub Links)</h2>
+              <button type="button" class="btn btn-sm btn-primary" data-add="projects">+ Add Project</button>
+            </div>
+            <div id="projectsList" class="repeater-list"></div>
+          </section>
+
+          <!-- Certifications -->
+          <section class="form-card">
+            <div class="form-card-header">
+              <h2>Certifications</h2>
+              <button type="button" class="btn btn-sm btn-primary" data-add="certifications">+ Add Certification</button>
+            </div>
+            <div id="certificationsList" class="repeater-list"></div>
+          </section>
+
+          <!-- Languages -->
+          <section class="form-card">
+            <div class="form-card-header">
+              <h2>Languages</h2>
+              <button type="button" class="btn btn-sm btn-primary" data-add="languages">+ Add Language</button>
+            </div>
+            <div id="languagesList" class="repeater-list"></div>
+          </section>
+
+          <!-- Awards -->
+          <section class="form-card">
+            <div class="form-card-header">
+              <h2>Awards</h2>
+              <button type="button" class="btn btn-sm btn-primary" data-add="awards">+ Add Award</button>
+            </div>
+            <div id="awardsList" class="repeater-list"></div>
+          </section>
+
+          <div class="danger-zone">
+            <button id="deleteResumeBtn" type="button" class="btn btn-danger-outline">Delete This Resume from DB</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Live A4 Resume Preview (this exact sheet is printed to PDF) -->
+      <section class="preview-pane">
+        <div class="pdf-tip no-print">
+          Tip: Click <strong>Download PDF</strong> and select <strong>"Save as PDF"</strong>. All GitHub, LinkedIn, Portfolio &amp; Email links stay 100% clickable!
+        </div>
+        <div id="resumeSheet" class="resume-sheet" aria-label="Live Resume Preview">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden no-print"></div>
+
+    <script src="config.js"></script>
+    <script src="seed-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
